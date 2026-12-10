@@ -47,13 +47,13 @@ dependencies {
 import sh.sysl.png.{decode, encode, options}
 
 decode(bytes) match
-    Err(f) -> print(s"not readable: $f")
+    Err(f) -> println(s"not readable: $f")
     Ok(img) ->
-        print(s"${img.width.to_string()}x${img.height.to_string()}, type ${img.kind.to_string()}, ${img.depth.to_string()} bits")
+        println(s"${img.width.to_string()}x${img.height.to_string()}, type ${img.kind.to_string()}, ${img.depth.to_string()} bits")
 
         val p = img.at(0, 0)
 
-        print(s"${p.r.to_string()} ${p.g.to_string()} ${p.b.to_string()} ${p.a.to_string()}")
+        println(s"${p.r.to_string()} ${p.g.to_string()} ${p.b.to_string()} ${p.a.to_string()}")
 
         var o = options()
 
@@ -143,8 +143,8 @@ import sh.sysl.png.{deflate, inflate}
 val z = deflate.zlib(bytes, 9)
 
 inflate.zlib(z.view(), out) match
-    Ok(n) -> print(s"${n.to_string()} bytes")
-    Err(f) -> print(s"$f")
+    Ok(n) -> println(s"${n.to_string()} bytes")
+    Err(f) -> println(s"$f")
 ```
 
 `deflate.zlib` and `deflate.compress` (bare, no wrapper) take a level from 0 to 9 meaning roughly

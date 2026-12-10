@@ -91,7 +91,7 @@ describe(f: Fault) -> string
         BadImage(why) -> s"an image that $why"
 end describe
 
-/** A fault renders as what it says, so `s"$f"` and `print(f)` say the same thing `describe` does.
+/** A fault renders as what it says, so `s"$f"` and `println(f)` say the same thing `describe` does.
  *
  * `describe` stays because the sentence is worth having as a value a caller can put somewhere other
  * than a stream -- into a diagnostic it is building, or a log line it is deciding whether to keep.

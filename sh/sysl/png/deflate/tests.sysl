@@ -282,7 +282,7 @@ zlib_agrees()
 
     val out = capture("python3", ["-c", zlib_check, dir]).unwrap()
 
-    print(out.text)
+    println(out.text)
 
     val words = split(out.text.trim(), " ")
 

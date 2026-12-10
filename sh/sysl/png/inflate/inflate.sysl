@@ -99,7 +99,7 @@ describe(f: Fault) -> string
         BadChecksum(want, got) -> f"the checksum says ${want}%08x and the bytes say ${got}%08x"
 end describe
 
-/** A fault renders as what it says, so `s"$f"` and `print(f)` say the same thing `describe` does. */
+/** A fault renders as what it says, so `s"$f"` and `println(f)` say the same thing `describe` does. */
 impl Display for Fault
     display(self, out: *Writer, fmt: FormatSpec) = display_str(describe(self), out, fmt)
 
