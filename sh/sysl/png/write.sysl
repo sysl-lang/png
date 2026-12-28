@@ -38,9 +38,10 @@ options() -> Options = Options(6, Filter.Adaptive, false, 65536)
 
 /** An image from raw rows: `data` laid out as `Image.data` is — each row `row_bytes` long, samples
  * narrower than a byte packed from the top bit, sixteen-bit samples big-endian. Checked, so what
- * comes back is an image `encode` will write; a palette or transparency is set on it afterwards.
+ * comes back is an image `encode` will write; a palette or transparency is set on it afterwards. The
+ * rows are viewed, not copied, and only read.
  */
-image(width: usize, height: usize, kind: u8, depth: u8, data: []u8) -> Result[Image, Fault]
+image(width: usize, height: usize, kind: u8, depth: u8, data: []const u8) -> Result[Image, Fault]
     if kind != 0 && kind != 2 && kind != 3 && kind != 4 && kind != 6 then return Err(BadColour(kind))
     if !depth_allowed(kind, depth) then return Err(BadDepth(depth, kind))
     if width == 0 || height == 0 || width > 0x7FFFFFFF || height > 0x7FFFFFFF then return Err(BadSize)

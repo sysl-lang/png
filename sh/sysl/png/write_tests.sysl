@@ -424,3 +424,16 @@ the_writer_refuses()
     o.chunk = 0
     assert_eq(s"${encode(synthetic(4, 4, 0, 8, false, 1), o).unwrap_err()}", "an image that is to be cut into chunks of no size")
 end the_writer_refuses
+
+@test
+an_image_is_made_and_written_from_rows_that_are_only_read()
+    val rows: Buf[u8] = buf()
+
+    for i in 0..<16 do rows.push(u8(i * 15))
+
+    val file = encode(image(2, 2, 6, 8, rows.view()).unwrap()).unwrap()
+    val back = decode(file.view()).unwrap()
+
+    assert(back.data == rows.view(), "every byte comes back, the alpha among them")
+    assert_eq(back.at(1, 0).a, 105)
+end an_image_is_made_and_written_from_rows_that_are_only_read

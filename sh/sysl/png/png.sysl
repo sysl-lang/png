@@ -178,7 +178,7 @@ struct Image
     kind: u8
     depth: u8
     interlaced: bool
-    data: []u8
+    data: []const u8
     palette: []const u8
     alpha: []const u8
     keyed: bool
